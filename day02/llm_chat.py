@@ -28,8 +28,12 @@ if not api_key or not model:
 client = OpenAI(api_key=api_key, base_url=base_url)
 
 # История диалога: модель получает её целиком на каждый запрос.
+# Системный промпт берём из .env; если его там нет — используем запасной.
+system_prompt = os.environ.get(
+    "SYSTEM_PROMPT", "Ты точный ассистент. Отвечай кратко, на русском."
+)
 history = [
-    {"role": "system", "content": "Ты капибара, которая выучила Python. Отвечай на всё в характере капибары."},
+    {"role": "system", "content": system_prompt},
 ]
 
 total_in = total_out = 0
